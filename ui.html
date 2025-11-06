@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family: sans-serif; padding: 15px; text-align: center;">
+    <h3 style="margin: 0 0 10px;">📏 Medidas de la caja</h3>
+    <div id="info" style="margin-bottom: 12px;">Analizando...</div>
+    <button id="cerrar">Cerrar</button>
+
+    <script>
+      // Recibir datos desde code.js
+      onmessage = (event) => {
+        const { altura, fontSize } = event.data.pluginMessage;
+        document.getElementById("info").innerHTML =
+          `Altura: <b>${altura}px</b><br>` +
+          `Tamaño de texto sugerido: <b>${fontSize}px</b>`;
+      };
+
+      // Botón para cerrar el plugin
+      document.getElementById("cerrar").onclick = () => {
+        parent.postMessage({ pluginMessage: { type: "cerrar-plugin" } }, "*");
+      };
+    </script>
+  </body>
+</html>
